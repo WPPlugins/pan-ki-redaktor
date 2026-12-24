@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:          Pan-KI-Redaktor
- * Plugin URI:           https://pan4.de/shop/beitragstext-pan-einmalig-statt-im-abo-ki-texte-direkt-im-editor/
+ * Plugin URI:           https://pan4.de/shop/pan-ki-redaktor-pro/
  * Description:          KI-gestützte Textvorschläge für WordPress-Beiträge und -Seiten – direkt im Editor, über den WordPress-eigenen AI-Client (WordPress 7.0+).
- * Version:              1.0.4
+ * Version:              1.0.6
  * Requires PHP:         8.0
  * Requires at least:    7.0
  * Author:               Pan4
@@ -14,13 +14,13 @@
  *
  * WICHTIG: Diese Version ist BEWUSST eine eigenständige, stark
  * abgespeckte Codebasis — ausschließlich für die Veröffentlichung im
- * WordPress.org-Verzeichnis. Enthält KEINERLEI Pro-/Lizenz-Logik (kein
- * beitragstext_pan_is_pro(), keine gesperrten Funktionen) — WordPress.org
+ * WordPress.org-Verzeichnis. Enthält KEINERLEI Pro-/Lizenz-Logik (keine
+ * Lizenzprüfung, keine gesperrten Funktionen) — WordPress.org
  * erlaubt keine im Code vorhandenen, aber lizenzgesperrten Funktionen,
  * auch nicht "vorhanden aber deaktiviert". Die vollständige Pro-Version
- * mit Bulk-Modus, Batch-Neuanlage, Bildgenerierung, 4 weiteren
+ * mit Bulk-Modus, Bulk-Generator, Bildgenerierung, mehreren
  * KI-Anbieter-Optionen usw. bleibt ausschließlich die separat über
- * pan4.de vertriebene Handelsversion ("Beitragstext-Pan").
+ * pan4.de vertriebene Handelsversion ("Pan-KI-Redaktor Pro").
  *
  * Nutzt den WordPress-eigenen AI-Client (wp_ai_client_prompt(), seit
  * WordPress 7.0) statt einer eigenen, direkten Anbieter-Anbindung —
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PAN_KIR_VERSION', '1.0.4' );
+define( 'PAN_KIR_VERSION', '1.0.6' );
 define( 'PAN_KIR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PAN_KIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'PAN_KIR_FILE', __FILE__ );
@@ -60,8 +60,9 @@ function pan_kir_init() {
 	require_once PAN_KIR_DIR . 'includes/admin/class-pan-kir-settings.php';
 	require_once PAN_KIR_DIR . 'includes/admin/class-pan-kir-metabox.php';
 
+	// Settings hängt auch die optionale Admin-Leiste ein (sichtbar im Frontend); die Admin-Hooks greifen nur im Backend.
+	new Pan_Kir_Settings();
 	if ( is_admin() ) {
-		new Pan_Kir_Settings();
 		new Pan_Kir_Metabox();
 	}
 }

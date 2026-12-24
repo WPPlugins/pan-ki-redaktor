@@ -10,3 +10,5 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'pan_kir_settings_errlog' );
+delete_option( 'pan_kir_adminbar' );
+delete_option( 'pan_kir_model' );

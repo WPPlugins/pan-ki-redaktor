@@ -8,10 +8,20 @@ class Pan_Kir_Context {
 	/**
 	 * @return array{post_id:int,title:string,category:string,tags:string,keywords:string,has_title:bool}|null
 	 */
-	public static function get_context_for_post( int $post_id, string $keywords = '' ): ?array {
+	public static function get_context_for_post( int $post_id, string $keywords = '', ?string $editor_title = null ): ?array {
 		$post = get_post( $post_id );
 		if ( ! $post ) {
 			return null;
+		}
+
+		// Titel: aktueller Titel aus dem Editor, sonst der gespeicherte. WordPress legt neue
+		// Beiträge als "Auto Draft" ("Automatischer Entwurf") an — das ist kein echter Titel.
+		$title = null !== $editor_title ? trim( $editor_title ) : trim( $post->post_title );
+		if ( 'auto-draft' === $post->post_status && null === $editor_title ) {
+			$title = '';
+		}
+		if ( in_array( $title, array( 'Auto Draft', __( 'Auto Draft' ), 'Automatischer Entwurf' ), true ) ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress-Core-Text.
+			$title = '';
 		}
 
 		$category = '';
@@ -32,11 +42,11 @@ class Pan_Kir_Context {
 
 		return array(
 			'post_id'   => $post_id,
-			'title'     => $post->post_title,
+			'title'     => $title,
 			'category'  => $category,
 			'tags'      => $tags,
 			'keywords'  => trim( $keywords ),
-			'has_title' => '' !== trim( $post->post_title ),
+			'has_title' => '' !== $title,
 		);
 	}
 
@@ -66,7 +76,7 @@ class Pan_Kir_Context {
 			$parts[] = 'Stichpunkte / Kontext vom Nutzer: ' . $context['keywords'];
 		}
 
-		$tone_map = array(
+		$tone_map   = array(
 			'sachlich'      => 'sachlich und informativ',
 			'emotional'     => 'emotional und persönlich',
 			'technisch'     => 'technisch und präzise',
@@ -80,7 +90,7 @@ class Pan_Kir_Context {
 
 		$parts[] = 'Tonalität: ' . ( $tone_map[ $tone ] ?? $tone_map['sachlich'] );
 		$parts[] = 'Länge: ' . ( $length_map[ $length ] ?? $length_map['mittel'] );
-		$parts[] = 'Gib ausschließlich fertiges HTML für den Beitragsinhalt zurück (Absätze in <p>, ggf. <h2>/<h3> für Zwischenüberschriften) — niemals in einen Markdown-Codeblock verpackt, keine ``` -Zeichen, kein Vor- oder Nachwort.';
+		$parts[] = 'Gib ausschließlich fertiges HTML für den Beitragsinhalt zurück: nur <p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <em>. Kein <h1>, kein <div>, <article>, <header> oder <section>, keine class- oder id-Attribute, keine Titelzeile im Text, kein Markdown (keine ** und keine #) — niemals in einen Markdown-Codeblock verpackt, keine ``` -Zeichen, kein Vor- oder Nachwort.';
 
 		return implode( "\n", $parts );
 	}
@@ -94,6 +104,130 @@ class Pan_Kir_Context {
 			return trim( $m[1] );
 		}
 		return $text;
+	}
+
+	/**
+	 * Manche Modelle antworten trotz Vorgabe in Markdown (**fett**, ### Überschrift, - Liste).
+	 * Das wird hier in einfaches HTML umgewandelt, damit Gutenberg echte Blöcke bildet.
+	 */
+	public static function markdown_to_html( string $text ): string {
+		$text = str_replace( array( "\r\n", "\r" ), "\n", $text );
+		// Zeilenumbrüche vor Überschriften und Listenpunkten herstellen, falls sie fehlen.
+		$text = (string) preg_replace( '/\s+(#{1,4})\s+(?=\S)/', "\n\n$1 ", $text );
+		$text = (string) preg_replace( '/(?<=[\.\!\?:])\s+-\s+(?=\*\*|\p{Lu})/u', "\n- ", $text );
+
+		$inline = static function ( string $s ): string {
+			$s = (string) preg_replace( '/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $s );
+			return (string) preg_replace( '/(?<!\*)\*(?![\s\*])(.+?)(?<![\s\*])\*(?!\*)/s', '<em>$1</em>', $s );
+		};
+
+		$html    = '';
+		$para    = array();
+		$in_list = '';
+		$flush   = static function () use ( &$html, &$para, &$in_list ) {
+			if ( $para ) {
+				$html .= '<p>' . implode( ' ', $para ) . '</p>';
+				$para  = array();
+			}
+			if ( '' !== $in_list ) {
+				$html   .= '</' . $in_list . '>';
+				$in_list = '';
+			}
+		};
+
+		foreach ( explode( "\n", $text ) as $line ) {
+			$line = trim( $line );
+			if ( '' === $line ) {
+				$flush();
+			} elseif ( preg_match( '/^([-*_])\\1{2,}$/', $line ) ) {
+				$flush();
+			} elseif ( preg_match( '/^(#{1,6})\s+(.*)$/', $line, $m ) ) {
+				$flush();
+				$level = min( 3, strlen( $m[1] ) );
+				$rest  = '';
+				// Fehlen die Zeilenumbrüche, steht hinter der fetten Überschrift gleich der Fließtext.
+				if ( preg_match( '/^\*\*(.+?)\*\*\s+(\S.*)$/', $m[2], $mm ) ) {
+					$m[2] = $mm[1];
+					$rest = $mm[2];
+				}
+				$html .= '<h' . $level . '>' . $inline( $m[2] ) . '</h' . $level . '>';
+				if ( '' !== $rest ) {
+					$para[] = $inline( $rest );
+				}
+			} elseif ( preg_match( '/^(?:[-*•]|\d+[\.\)])\s+(.*)$/u', $line, $m ) ) {
+				$type = preg_match( '/^\d/', $line ) ? 'ol' : 'ul';
+				if ( $para ) {
+					$html .= '<p>' . implode( ' ', $para ) . '</p>';
+					$para  = array();
+				}
+				if ( $in_list !== $type ) {
+					if ( '' !== $in_list ) {
+						$html .= '</' . $in_list . '>';
+					}
+					$html   .= '<' . $type . '>';
+					$in_list = $type;
+				}
+				$html .= '<li>' . $inline( $m[1] ) . '</li>';
+			} else {
+				if ( '' !== $in_list ) {
+					$html   .= '</' . $in_list . '>';
+					$in_list = '';
+				}
+				$para[] = $inline( $line );
+			}
+		}
+		$flush();
+		return $html;
+	}
+
+	/**
+	 * Entfernt Markdown-/HTML-Reste aus einem Titelvorschlag.
+	 */
+	public static function clean_title( string $title ): string {
+		$title = wp_strip_all_tags( $title );
+		return trim( $title, " \t\n\r\0\x0B*#`\"'„“" );
+	}
+
+	/**
+	 * Bereinigt die KI-Antwort: entfernt Wrapper wie <div>/<article>/<header>,
+	 * Klassen und IDs und erlaubt nur einfache Beitrags-Tags. Eine <h1> wird
+	 * nicht in den Text übernommen, sondern als Titelkandidat zurückgegeben.
+	 *
+	 * @return array{content:string,h1:string}
+	 */
+	public static function clean_html( string $html ): array {
+		// Markdown-Trennlinien (---, ***, ___) auf eigener Zeile entfernen.
+		$html = (string) preg_replace( '/^[ \t]*([-*_])\\1{2,}[ \t]*$/m', '', $html );
+		if ( ! preg_match( '#<(p|h[1-6]|ul|ol|li)\\b#i', $html ) ) {
+			$html = self::markdown_to_html( $html );
+		}
+		$h1 = '';
+		if ( preg_match( '#<h1\b[^>]*>(.*?)</h1>#is', $html, $m ) ) {
+			$h1   = trim( wp_strip_all_tags( $m[1] ) );
+			$html = preg_replace( '#<h1\b[^>]*>.*?</h1>#is', '', $html, 1 );
+		}
+		$html = preg_replace( '#</?(div|article|header|footer|section|main|aside|nav|figure|span|body|html)\b[^>]*>#i', '', $html );
+		$html = wp_kses(
+			$html,
+			array(
+				'p'          => array(),
+				'h2'         => array(),
+				'h3'         => array(),
+				'h4'         => array(),
+				'ul'         => array(),
+				'ol'         => array(),
+				'li'         => array(),
+				'strong'     => array(),
+				'em'         => array(),
+				'br'         => array(),
+				'blockquote' => array(),
+				'a'          => array( 'href' => array() ),
+			)
+		);
+		return array(
+			'content' => trim( $html ),
+			'h1'      => $h1,
+		);
 	}
 
 	/**

@@ -29,12 +29,17 @@
 				return;
 			}
 			$error.hide();
+			$result.hide();
+			$titleBox.hide();
+			$titlePreview.val( '' );
+			$contentPreview.val( '' );
 			$generateBtn.prop( 'disabled', true ).text( Pan4Ktv.i18n.generating );
 
 			$.post( Pan4Ktv.ajaxUrl, {
 				action: 'pan_kir_generate',
 				nonce: Pan4Ktv.nonce,
 				post_id: Pan4Ktv.postId,
+				title: isBlockEditor() ? ( wp.data.select( 'core/editor' ).getEditedPostAttribute( 'title' ) || '' ) : $( '#title' ).val(),
 				keywords: keywords,
 				tone: $( '#pan-kir-tone' ).val(),
 				length: $( '#pan-kir-length' ).val()

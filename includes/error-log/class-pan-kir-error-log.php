@@ -116,7 +116,7 @@ class Pan_Kir_Error_Log {
 		$entries = array_reverse( get_option( $this->option_key, array() ) );
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html( $this->plugin_label ); ?> – <?php esc_html_e( 'Fehlerprotokoll', 'pan-ki-redaktor' ); ?></h1>
+			<?php do_action( 'pan_kir_error_log_nav' ); ?>
 			<p class="description"><?php esc_html_e( 'Erfasst Fehler bei der Textgenerierung über den WordPress-AI-Client (keine allgemeinen PHP-Meldungen).', 'pan-ki-redaktor' ); ?></p>
 			<p>
 				<a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . $this->export_action ), $this->export_action ) ); ?>">⬇ <?php esc_html_e( 'Protokoll exportieren (JSON)', 'pan-ki-redaktor' ); ?></a>
