@@ -4,7 +4,7 @@ Tags: content generation, ai, editor, writing assistant, blog writing
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ An icon in the top bar of the block editor opens the Pan-KI-Redaktor sidebar for
 * No plugin-specific API key, no plugin-specific provider settings — connect an AI provider once, centrally, in WordPress itself
 
 = Pro version =
-This free plugin writes one post or page at a time. If you create texts regularly and in larger amounts, the separate, paid Pro version, Pan-KI-Redaktor Pro, saves a lot of time. It is available at [pan4.de](https://pan4.de/shop/pan-ki-redaktor-pro/). The main advantages: **bulk generation** (fill many posts at once or create up to 15 new drafts in one go), **its own AI connection inside the plugin** (also works without WordPress 7, plus OpenRouter and any OpenAI-compatible provider, with key and connection test), **image features** (featured image as context, automatic alt text) and **SEO helpers** (meta description written straight into the field of Seo-Pan, Yoast, Rank Math or AIOSEO). It is a one-time purchase, no subscription. Everything it adds:
+This free plugin writes one post or page at a time. If you create texts regularly and in larger amounts, the separate, paid Pro version, Pan-KI-Redaktor Pro, saves a lot of time. It is available at [pan4.de](https://pan4.de/shop/pan-ki-redaktor-pro/). The main advantages: **bulk generation** (fill many posts at once or create up to 15 new drafts in one go), **its own AI connection inside the plugin** (also works without WordPress 7, plus OpenRouter and any OpenAI-compatible provider, with key and connection test), **image features** (featured image as context, automatic alt text) and **SEO helpers** (meta description written straight into the field of Seo-Pan, Yoast or Rank Math). It is a one-time purchase, no subscription. Everything it adds:
 
 * **No subscription:** one-time purchase, license for up to 3 websites
 * **Its own AI connection inside the plugin:** OpenRouter, Mistral AI, OpenAI, Google Gemini, Anthropic Claude or any OpenAI-compatible provider, each with your own key and your own model. Works without WordPress 7 and independently of the WordPress connectors.
@@ -36,7 +36,7 @@ This free plugin writes one post or page at a time. If you create texts regularl
 * Bulk mode for existing posts/pages and a bulk generator for up to 15 new drafts at once
 * Image-to-text context and automatic alt text for the featured image
 * AI featured image generation (OpenAI, Google Gemini or Stability AI), off by default
-* Meta description written directly into the field of **Seo-Pan**, Yoast, Rank Math or AIOSEO
+* Meta description written directly into the field of **Seo-Pan**, Yoast or Rank Math
 * Title variants, excerpt generation, focus keyword check, tone consistency check, internal link suggestions, tag/category suggestions, social media snippets and popup headline suggestions
 * WP-CLI backfill with dry-run preview, settings import/export
 
@@ -74,7 +74,7 @@ Expected behavior, not a bug: Elementor renders the frontend from its own, separ
 
 = What's the difference to Pan-KI-Redaktor Pro? =
 
-This free plugin covers single-post/page text generation only, via the WordPress AI Client. The separate Pro version, Pan-KI-Redaktor Pro, adds a choice of AI providers, bulk mode, a bulk generator, image features, meta descriptions for Seo-Pan, Yoast, Rank Math and AIOSEO, and several other features. See "Pro version" in the Description above.
+This free plugin covers single-post/page text generation only, via the WordPress AI Client. The separate Pro version, Pan-KI-Redaktor Pro, adds a choice of AI providers, bulk mode, a bulk generator, image features, meta descriptions for Seo-Pan, Yoast and Rank Math, and several other features. See "Pro version" in the Description above.
 
 = Who pays for the AI? =
 
@@ -86,6 +86,9 @@ You do, directly at the AI provider you connected under Settings → Connectors.
 2. A generated suggestion shown for review before applying
 
 == Changelog ==
+
+= 1.0.7 =
+* Description corrected: the free plugin text no longer lists AIOSEO as a supported SEO plugin (the Pro version supports Seo-Pan, Yoast and Rank Math). No functional changes.
 
 = 1.0.6 =
 * New: colored icon (orange badge) in the top bar of the block editor, in the admin menu and the optional admin bar entry; the help page has a header graphic. The icon opens the Pan-KI-Redaktor sidebar (the box below the editor stays available).
@@ -120,6 +123,9 @@ You do, directly at the AI provider you connected under Settings → Connectors.
 * Initial release: AI text suggestions for posts/pages via the WordPress-native AI Client, required keywords field, automatic title suggestion, Elementor compatibility warning, error log.
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Text correction only (supported SEO plugins in the description). No functional changes.
 
 = 1.0.6 =
 New editor icon with sidebar, optional model setting, cleaner AI answers (Markdown is converted to blocks), optional admin bar shortcut, clearer hints for missing AI provider and overloaded models, fixed tabs on the error log page. Includes the corrections of 1.0.5.

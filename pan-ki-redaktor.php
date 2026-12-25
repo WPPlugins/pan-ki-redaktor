@@ -3,7 +3,7 @@
  * Plugin Name:          Pan-KI-Redaktor
  * Plugin URI:           https://pan4.de/shop/pan-ki-redaktor-pro/
  * Description:          KI-gestützte Textvorschläge für WordPress-Beiträge und -Seiten – direkt im Editor, über den WordPress-eigenen AI-Client (WordPress 7.0+).
- * Version:              1.0.6
+ * Version:              1.0.7
  * Requires PHP:         8.0
  * Requires at least:    7.0
  * Author:               Pan4
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PAN_KIR_VERSION', '1.0.6' );
+define( 'PAN_KIR_VERSION', '1.0.7' );
 define( 'PAN_KIR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PAN_KIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'PAN_KIR_FILE', __FILE__ );

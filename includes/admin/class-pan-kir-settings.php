@@ -207,7 +207,7 @@ class Pan_Kir_Settings {
 					<li><strong><?php esc_html_e( 'Bulk:', 'pan-ki-redaktor' ); ?></strong> <?php esc_html_e( 'viele Beiträge auf einmal befüllen oder bis zu 15 neue Entwürfe in einem Durchgang anlegen', 'pan-ki-redaktor' ); ?></li>
 					<li><strong><?php esc_html_e( 'Eigene KI-Anbindung im Plugin:', 'pan-ki-redaktor' ); ?></strong> <?php esc_html_e( 'funktioniert auch ohne WordPress 7, zusätzlich mit OpenRouter oder jedem OpenAI-kompatiblen Anbieter, mit Schlüssel- und Verbindungstest direkt im Plugin', 'pan-ki-redaktor' ); ?></li>
 					<li><strong><?php esc_html_e( 'Bilder:', 'pan-ki-redaktor' ); ?></strong> <?php esc_html_e( 'Beitragsbild als Kontext, automatischer Alt-Text, optional KI-Beitragsbild', 'pan-ki-redaktor' ); ?></li>
-					<li><strong><?php esc_html_e( 'SEO:', 'pan-ki-redaktor' ); ?></strong> <?php esc_html_e( 'Meta-Beschreibung direkt ins Feld von Seo-Pan, Yoast, Rank Math oder AIOSEO, dazu Titel-Varianten, Fokus-Keyword-Check und interne Verlinkung', 'pan-ki-redaktor' ); ?></li>
+					<li><strong><?php esc_html_e( 'SEO:', 'pan-ki-redaktor' ); ?></strong> <?php esc_html_e( 'Meta-Beschreibung direkt ins Feld von Seo-Pan, Yoast oder Rank Math, dazu Titel-Varianten, Fokus-Keyword-Check und interne Verlinkung', 'pan-ki-redaktor' ); ?></li>
 					<li><strong><?php esc_html_e( 'Kein Abo:', 'pan-ki-redaktor' ); ?></strong> <?php esc_html_e( 'einmal kaufen, Lizenz für bis zu 3 Websites', 'pan-ki-redaktor' ); ?></li>
 				</ul>
 				<p><strong><?php esc_html_e( 'Alle zusätzlichen Funktionen im Überblick:', 'pan-ki-redaktor' ); ?></strong></p>
@@ -219,7 +219,7 @@ class Pan_Kir_Settings {
 					<li><?php esc_html_e( 'Bulk-Generator: bis zu 15 neue Entwürfe auf einmal anlegen und befüllen', 'pan-ki-redaktor' ); ?></li>
 					<li><?php esc_html_e( 'Bild-zu-Text-Kontext: das vorhandene Beitragsbild fließt in die Textgenerierung ein, dazu automatischer Alt-Text', 'pan-ki-redaktor' ); ?></li>
 					<li><?php esc_html_e( 'Beitragsbild-Generierung per KI (OpenAI, Google Gemini oder Stability AI), standardmäßig aus', 'pan-ki-redaktor' ); ?></li>
-					<li><?php esc_html_e( 'Meta-Beschreibung direkt ins Feld von', 'pan-ki-redaktor' ); ?> <strong>Seo-Pan</strong><?php esc_html_e( ', Yoast, Rank Math oder AIOSEO', 'pan-ki-redaktor' ); ?></li>
+					<li><?php esc_html_e( 'Meta-Beschreibung direkt ins Feld von', 'pan-ki-redaktor' ); ?> <strong>Seo-Pan</strong><?php esc_html_e( ', Yoast oder Rank Math', 'pan-ki-redaktor' ); ?></li>
 					<li><?php esc_html_e( 'Titel-Varianten und Auszug (Excerpt) per Klick', 'pan-ki-redaktor' ); ?></li>
 					<li><?php esc_html_e( 'Fokus-Keyword-Check mit Ampel und Ton-Konsistenz-Check gegen die letzten Beiträge', 'pan-ki-redaktor' ); ?></li>
 					<li><?php esc_html_e( 'Interne Verlinkung: Vorschläge nur aus echten, vorhandenen Beiträgen', 'pan-ki-redaktor' ); ?></li>
